@@ -293,3 +293,8 @@
 @media(max-width:600px){.closet-shoe-rack:before{top:157px;height:9px}.closet-shoe-rack:after{top:166px;height:15px}.closet-shoe-photo{height:168px;padding-bottom:11px}.closet-shoe-card .closet-item-details{padding-top:15px}}
 
 .home-top-block{margin:0 0 24px}.home-greeting{margin:0 0 14px;color:#49382b;font:clamp(24px,3.1vw,34px)/1.12 Georgia,serif}.home-top-block .edit-shortcuts{margin-top:0}
+
+.liefi-message-trigger{flex:0 1 auto;max-width:160px;padding:10px 14px;border:1px solid #dfcdb9;border-radius:24px;background:#fffaf4;color:#654c39;font-size:11px;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}.liefi-message-trigger:hover{background:#f0e4d7;border-color:#c9ad91}
+#modal.liefi-dialog{width:min(760px,calc(100vw - 24px));max-height:min(90dvh,900px);border-radius:20px}#modal.liefi-dialog .dialog-body{max-height:calc(90dvh - 82px);overflow-y:auto;padding:25px 30px 32px}.liefi-letter{display:grid;gap:16px}.liefi-letter p{font-size:14px;line-height:1.8;color:#584a3e;white-space:pre-wrap}.liefi-letter .liefi-letter-opening{font:22px/1.35 Georgia,serif;color:#34271f}
+@media(max-width:600px){.shell-v3 .topbar-left{gap:8px}.liefi-message-trigger{max-width:82px;padding:8px 9px;font-size:10px;white-space:normal;text-align:center;border-radius:17px}#modal.liefi-dialog .dialog-body{padding:20px 22px 26px}.liefi-letter{gap:14px}.liefi-letter p{font-size:13px;line-height:1.75}}
+@media(max-width:360px){.shell-v3 .brand-logo-window{width:108px!important;height:48px!important;flex-basis:108px!important}.shell-v3 .brand-logo-window img{width:108px!important}.liefi-message-trigger{max-width:72px;padding:7px 7px;font-size:9px}}
