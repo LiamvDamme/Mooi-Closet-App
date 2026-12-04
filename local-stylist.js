@@ -1,10 +1,11 @@
 import {stylingTypes,colours} from './shared.js';
 const patterns={Jeans:/\bjeans?\b/i,Skirt:/\bskirt/i,Shirt:/\bshirt|blouse/i,'T-shirt':/t[ -]?shirt|\btee\b/i,Trousers:/trouser|pants|chino/i,Shorts:/shorts/i,Dress:/dress/i,Jumpsuit:/jumpsuit|romper/i,Knitwear:/knit|sweater|jersey|cardigan|pullover/i,Jacket:/jacket|blazer/i,Coat:/coat/i};
-export function matchesType(item,type){if(!type||type==='Any clothing')return true;if(type==='Shoes')return item.cat==='shoe';if(type==='Bag')return item.cat==='bag';if(type==='Accessories')return ['bag','jewellery','belt','hat','eyewear','scarf','hosiery','accessory'].includes(item.cat);return !!patterns[type]?.test(item.name);}
+export function matchesType(item,type){if(!type||type==='Any clothing')return true;if(type==='Tops')return item.cat==='top';if(type==='Shoes')return item.cat==='shoe';if(type==='Bag')return item.cat==='bag';if(type==='Accessories')return ['bag','jewellery','belt','hat','eyewear','scarf','hosiery','accessory'].includes(item.cat);return !!patterns[type]?.test(item.name);}
 export function quickLooks(state,prefs={},random=Math.random){
  const type=prefs.clothingType||'Any clothing',colour=prefs.colour||'Any colour';
  if(!stylingTypes.includes(type)||(colour!=='Any colour'&&!Object.hasOwn(colours,colour)))throw Error('Choose a clothing type and colour from the lists.');
  const noHeels=prefs.noHeels||(state.stylistFeedback||[]).some(f=>f.reason==='Prefer flat shoes');
+ const mood=String(prefs.mood||'').trim();
  const items=state.items.filter(i=>!i.laundry&&(!noHeels||i.cat!=='shoe'||!/heel|stiletto|pump|wedge/i.test(i.name)));
  if(!items.length)throw Error('Add an available wardrobe piece first.');
  const focus=items.filter(i=>matchesType(i,type)&&(colour==='Any colour'||i.colour===colour));
@@ -14,12 +15,15 @@ export function quickLooks(state,prefs={},random=Math.random){
  const core=chosen=>chosen.filter(i=>['top','bottom','dress'].includes(i.cat)).map(i=>i.id).sort();
  const signatureOf=chosen=>JSON.stringify(core(chosen));
  const old=new Set(state.outfits.map(o=>signatureOf(o.ids.map(id=>state.items.find(i=>i.id===id)).filter(Boolean)))),found=new Map();
- const score=i=>Number(!!i.fav)*2+(prefs.moreRelaxed&&/relax|oversiz|loose|casual/i.test(i.fit+' '+i.style)?3:0)+state.outfits.filter(o=>o.saved&&o.ids.includes(i.id)).length+Math.min(i.worn||0,5)*.15-(state.stylistFeedback||[]).filter(f=>['Not my style','Dislike these colours','Too many accessories'].includes(f.reason)&&f.context?.includes(i.name)).length*2;
+ const moodColourHints={happy:/red|orange|yellow|green|pink|gold|multicolour/i,sad:/navy|blue|grey|charcoal|black|indigo/i,calm:/sage|cream|beige|tan|grey|white/i,confident:/black|red|navy|gold|charcoal/i,playful:/pink|purple|yellow|orange|multicolour/i,relaxed:/beige|cream|sage|denim|blue/i,romantic:/pink|red|cream|purple/i,focused:/black|navy|grey|charcoal|white/i,adventurous:/red|orange|green|purple|multicolour/i};
+ const moodText=mood.toLowerCase(),moodKey=Object.keys(moodColourHints).find(k=>moodText===k||new RegExp('\\b'+k+'\\b').test(moodText)),moodHint=moodColourHints[moodKey];
+ const moodWords=moodText.split(/[^a-z]+/).filter(word=>word.length>3);
+ const score=i=>Number(!!i.fav)*2+(prefs.moreRelaxed&&/relax|oversiz|loose|casual/i.test(i.fit+' '+i.style)?3:0)+(moodHint&&moodHint.test(i.colour)?1.25:0)+(moodWords.some(word=>(i.name+' '+i.style+' '+i.colour).toLowerCase().includes(word)) ? 0.75 : 0)+state.outfits.filter(o=>o.saved&&o.ids.includes(i.id)).length+Math.min(i.worn||0,5)*.15-(state.stylistFeedback||[]).filter(f=>['Not my style','Dislike these colours','Too many accessories'].includes(f.reason)&&f.context?.includes(i.name)).length*2;
  const ranked=items.map(i=>({i,weight:score(i)+random()*4})).sort((a,b)=>b.weight-a.weight).map(x=>x.i);
  const addLook=chosen=>{
   const signature=signatureOf(chosen);if(found.has(signature))return;
   const has=c=>chosen.some(i=>i.cat===c),missing=[];if(!has('dress')&&!has('top'))missing.push('a top');if(!has('dress')&&!has('bottom'))missing.push('bottoms');if(!has('shoe'))missing.push('shoes');
-  found.set(signature,{ids:chosen.map(i=>i.id),suggestions:[],name:(prefs.occasion||'Everyday')+' · '+(chosen.filter(i=>['top','bottom','dress'].includes(i.cat)).map(i=>i.name).join(' + ')||chosen[0].name),reason:'A free wardrobe mix using only your available pieces. '+(missing.length?'This is a starting combination; add '+missing.join(' and ')+' to complete it.':'Review the combination for fit and occasion.')+(old.has(signature)?' You have seen this combination before.':''),source:'Wardrobe mix',repeat:old.has(signature)});
+  found.set(signature,{ids:chosen.map(i=>i.id),suggestions:[],mood,name:(prefs.occasion||'Everyday')+' · '+(chosen.filter(i=>['top','bottom','dress'].includes(i.cat)).map(i=>i.name).join(' + ')||chosen[0].name),reason:'A free wardrobe mix using only your available pieces. '+(mood&&mood!=='Any mood'?'Styled with a '+mood.toLowerCase()+' mood in mind. ':'')+(missing.length?'This is a starting combination; add '+missing.join(' and ')+' to complete it.':'Review the combination for fit and occasion.')+(old.has(signature)?' You have seen this combination before.':''),source:'Wardrobe mix',repeat:old.has(signature)});
  };
  // Enumerate real combinations instead of hoping random samples find three.
  let visits=0;const walk=(chosen,groups,index=0)=>{if(++visits>12000||found.size>=120)return;if(index===groups.length){addLook(chosen);return;}const [cat,required]=groups[index];if(chosen.some(i=>i.cat===cat)){walk(chosen,groups,index+1);return;}const pool=ranked.filter(i=>i.cat===cat&&!chosen.some(x=>x.id===i.id));const main=['top','bottom','dress'].includes(cat);const choices=main?(required&&pool.length?pool:[null,...pool]):[required?pool[0]||null:null];for(const piece of choices){if(chosen.length>=12&&piece)continue;walk(piece?[...chosen,piece]:chosen,groups,index+1);}};
