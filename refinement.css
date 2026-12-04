@@ -340,3 +340,10 @@
 .studio-dialog .feedback-option span{display:block;flex:1;min-width:0;overflow-wrap:anywhere}
 .studio-dialog .feedback-option:has(input:checked){border-color:var(--accent);background:#eadbca}
 @media(max-width:560px){.studio-dialog .feedback-options{grid-template-columns:1fr}}
+
+.studio-utility-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 22px}
+.studio-utility-actions .btn{width:100%;min-height:44px}
+.studio-similar{margin:10px 0 18px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfaf7}
+.studio-similar summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.studio-similar[open] summary{margin-bottom:10px}
+.studio-similar .local-shops{margin-bottom:0}
