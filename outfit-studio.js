@@ -2,7 +2,7 @@ import {icon} from './navigation-ui.js';
 import {categories,accessoryCategories,retailers,retailerLink} from './shared.js';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action=(label,name,id='',klass='')=>`<button type="button" class="btn ${klass}" data-studio="${name}" data-key="${e(id)}">${label}</button>`;
-export function createStudio({getState,commit,modal,lookCard,api,sync,toast,isGuest,isBusy,personalModal,refresh}){
+export function createStudio({getState,getUser=()=>null,commit,modal,lookCard,api,sync,toast,isGuest,isBusy,personalModal,refresh}){
  let current='',selected=0,view='look',working=false,filter='Saved',query='';
  const pieces=o=>[...o.ids.map(id=>getState().items.find(i=>i.id===id)).filter(Boolean).map(i=>({...i,owned:true})),...(o.suggestions||[]).map((s,index)=>({...s,cat:s.category,owned:false,index}))];
  const tile=p=>p.image?`<img src="${p.image}" alt="${e(p.name)}">`:`<span class="piece-letter" aria-hidden="true">${e((categories[p.cat]||'Piece').slice(0,1))}</span>`;

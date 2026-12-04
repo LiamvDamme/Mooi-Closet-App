@@ -123,7 +123,7 @@ const notifications=createNotifications({api,modal,getUser:()=>user,toast,naviga
 const stylingChat=createStylingChat({api,modal,getUser:()=>user,toast,onRead:()=>notifications.load().catch(()=>{})});
 const weatherWidget=createWeatherWidget(api);
 const social=createSocial({getState:()=>state,getUser:()=>user,isGuest:()=>guest,api,modal,toast,refresh:render,commit,sync,openLook:id=>studio.open(id),openTryOn:id=>studio.openTryOn(id)});
-const studio=createStudio({getState:()=>state,commit,modal,lookCard,api,sync,toast,isGuest:()=>guest,isBusy:()=>busy||aiWorking,personalModal,refresh:render});
+const studio=createStudio({getState:()=>state,getUser:()=>user,commit,modal,lookCard,api,sync,toast,isGuest:()=>guest,isBusy:()=>busy||aiWorking,personalModal,refresh:render});
 
 
 
