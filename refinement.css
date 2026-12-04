@@ -330,3 +330,13 @@
 .shoe-room .closet-scroll{padding-bottom:20px}
 .closet-item-actions{display:grid;grid-template-columns:1.15fr .9fr .8fr;gap:4px}
 @media(max-width:600px){.shoe-rack{gap:12px;padding-inline:2px}.shoe-rack-card{flex-basis:172px;padding:9px}.shoe-rack-photo{height:140px}.closet-item-actions .btn{font-size:8px;padding-inline:1px}}
+
+/* Compact, readable radio cards in the outfit feedback dialog. */
+.studio-dialog .feedback-choices{display:block;width:100%;min-width:0;padding:16px;margin:14px 0 22px}
+.studio-dialog .feedback-choices legend{max-width:100%;white-space:normal;line-height:1.4}
+.studio-dialog .feedback-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studio-dialog .feedback-option{display:flex;align-items:flex-start;gap:10px;min-width:0;width:100%;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f6efe6;cursor:pointer;line-height:1.4}
+.studio-dialog .feedback-option input{flex:0 0 16px;width:16px;height:16px;margin:2px 0 0;padding:0}
+.studio-dialog .feedback-option span{display:block;flex:1;min-width:0;overflow-wrap:anywhere}
+.studio-dialog .feedback-option:has(input:checked){border-color:var(--accent);background:#eadbca}
+@media(max-width:560px){.studio-dialog .feedback-options{grid-template-columns:1fr}}
