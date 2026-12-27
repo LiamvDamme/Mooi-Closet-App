@@ -347,3 +347,12 @@
 .studio-similar summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .studio-similar[open] summary{margin-bottom:10px}
 .studio-similar .local-shops{margin-bottom:0}
+
+/* Keep the close control in view while dialog contents scroll. */
+dialog.dialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:90dvh}
+dialog.dialog .dialog-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex:0 0 auto;position:relative;z-index:2}
+dialog.dialog .dialog-head>div{min-width:0;flex:1}
+dialog.dialog .dialog-head>[data-action="close"]{display:grid!important;place-items:center;flex:0 0 32px;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:1px solid #d6c6b6;border-radius:50%;background:#fff9f2;color:#665141;cursor:pointer}
+dialog.dialog .dialog-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+.founder-welcome .founder-message{white-space:pre-wrap;overflow-wrap:anywhere}
+.founder-welcome [data-action="edit-founder-welcome"]{margin-top:10px;padding:7px 14px;min-height:34px;font-size:12px}
