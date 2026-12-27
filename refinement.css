@@ -382,3 +382,5 @@ dialog#modal>.popup-close:focus-visible{outline:2px solid #665141;outline-offset
 .other-choice[aria-expanded="true"] .other-check{background:#715741;box-shadow:inset 0 0 0 3px #e7d8c7}
 [data-other-entry]{display:block;margin-top:10px}
 [data-other-entry][hidden]{display:none!important}
+.account-menu-panel .account-menu-section{padding:9px 12px 4px;color:#896e58;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;border-top:1px solid #eaded2;margin-top:4px}
+.account-menu-panel{max-height:calc(100dvh - 90px);overflow:auto}
