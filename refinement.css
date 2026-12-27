@@ -356,3 +356,29 @@ dialog.dialog .dialog-head>[data-action="close"]{display:grid!important;place-it
 dialog.dialog .dialog-body{min-height:0;overflow:auto;overscroll-behavior:contain}
 .founder-welcome .founder-message{white-space:pre-wrap;overflow-wrap:anywhere}
 .founder-welcome [data-action="edit-founder-welcome"]{margin-top:10px;padding:7px 14px;min-height:34px;font-size:12px}
+
+/* A dedicated close button stays above the scrolling popup content. */
+dialog#modal[open]{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;max-height:90dvh;overflow:hidden}
+dialog#modal>.popup-close{position:absolute!important;top:16px!important;right:16px!important;z-index:20!important;display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;border:1px solid #c9b6a5!important;border-radius:50%!important;background:#fff9f2!important;color:#574334!important;font:22px/1 Arial,sans-serif!important;cursor:pointer;opacity:1!important;visibility:visible!important}
+dialog#modal>.dialog-head{padding-right:64px!important}
+dialog#modal>.popup-close:focus-visible{outline:2px solid #665141;outline-offset:3px}
+
+/* Account menu */
+.account-menu{position:relative}
+.account-menu>summary{list-style:none;display:grid;place-items:center;width:42px;height:42px;border:1px solid #d9cabb;border-radius:50%;background:#faf5ef;cursor:pointer}
+.account-menu>summary::-webkit-details-marker{display:none}
+.menu-lines{display:grid;gap:4px;width:17px}
+.menu-lines i{display:block;height:1.5px;background:#665141;border-radius:2px}
+.account-menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:235px;padding:8px;background:#fffaf4;border:1px solid #ddcdbd;border-radius:16px;box-shadow:0 12px 35px #38281d26;z-index:50}
+.account-menu-name{padding:10px 12px 8px;font:18px Georgia,serif;border-bottom:1px solid #eaded2;margin-bottom:5px}
+.account-menu-panel button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;text-align:left;border-radius:9px;color:#574334}
+.account-menu-panel button:hover,.account-menu-panel button:focus-visible{background:#eee1d4}
+.account-menu-panel svg{width:19px;height:19px;flex:none}
+.account-menu-panel .notification-count{position:static;margin-left:auto}
+.other-choice{margin-top:9px;display:flex;align-items:center;gap:10px;width:calc(50% - 5px);padding:9px 12px;min-height:42px;border:1px solid #ded2c5;border-radius:12px;background:#fffdf9;text-align:left}
+.other-choice span{border:0;background:none;padding:0;min-height:0;font-size:12px}
+.other-choice span:before{display:none}
+.other-choice .other-check{width:15px;height:15px;border:1px solid #b7a38f;border-radius:5px;flex:0 0 15px}
+.other-choice[aria-expanded="true"] .other-check{background:#715741;box-shadow:inset 0 0 0 3px #e7d8c7}
+[data-other-entry]{display:block;margin-top:10px}
+[data-other-entry][hidden]{display:none!important}
