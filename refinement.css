@@ -411,3 +411,20 @@ dialog#modal>.popup-close:focus-visible{outline:2px solid #665141;outline-offset
 .welcome-strip .founder-dismiss{width:28px;height:28px;flex:0 0 28px;border:0;background:transparent;font:20px/1 Arial,sans-serif;color:#806b59}
 .welcome-strip-edit{font-size:12px;color:#705541;padding:6px 8px;border:1px solid #d9c6b4;border-radius:20px}
 @media(max-width:520px){.welcome-strip{padding:9px 10px;gap:4px}.welcome-strip-title{font-size:17px}.welcome-strip .founder-avatar{width:34px;height:34px;flex-basis:34px}.welcome-strip .welcome-strip-main{gap:8px}}
+
+/* Account walkthrough */
+.tour-card{padding:0;max-width:560px;margin:0 auto}
+.tour-progress{display:flex;align-items:center;justify-content:space-between;font:12px/1.4 Arial,sans-serif;color:#806a57;letter-spacing:.4px}
+.tour-progress strong{font-weight:500;color:#665141}
+.tour-track{display:flex;gap:5px;margin:10px 0 22px}
+.tour-track i{height:3px;flex:1;background:#e3d7ca;border-radius:4px}
+.tour-track i.active{background:#8b7058}
+.tour-content{padding:22px;background:#f3e9df;border:1px solid #e3d4c5;border-radius:18px}
+.tour-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d5bfa9;border-radius:13px;background:#fff8f0;color:#72563f;margin-bottom:16px}
+.tour-icon svg{width:24px;height:24px}
+.tour-content h3{font:27px/1.2 Georgia,serif;color:#392b21;margin:0 0 10px}
+.tour-content p{font:15px/1.6 Arial,sans-serif;color:#665343;margin:0}
+.tour-actions{display:flex;align-items:center;gap:10px;margin-top:22px}
+.tour-spacer{flex:1}
+.tour-skip{display:block;margin:16px auto 0;color:#806b59;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.tour-content{padding:17px}.tour-content h3{font-size:24px}.tour-actions .btn{padding:10px 15px}}
