@@ -1,19 +1,4 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#665141"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>MOOI — Jou klerekas. Jou styl. Jou Mooi.</title><link rel="stylesheet" href="styles.css?v=9.35"><link rel="stylesheet" href="polish.css?v=9.35"><link rel="stylesheet" href="theme.css?v=9.35"><link rel="stylesheet" href="refinement.css?v=9.47"></head><body><section id="welcome-intro" class="welcome-intro" aria-label="Welcome to MOOI"><div class="intro-copy"><img class="intro-logo" src="/assets/mooi-script-jou-mooi.png" alt="MOOI by Melissa Colin"><h1>Your wardrobe.<br><em>Reimagined.</em></h1><p>Made for your style.</p></div><button type="button">Skip intro</button></section><div id="root"><main class="auth-box" data-boot-placeholder><h1>MOOI</h1><p>Loading your wardrobe…</p><p>The test server may need a moment to wake up. If loading takes too long, <a href="/jou-mooi">try again</a>.</p></main></div><dialog id="modal" class="dialog"></dialog><div id="toast" class="toast hidden" role="status"></div><script>
-(()=>{
- const intro=document.getElementById('welcome-intro'),root=document.getElementById('root');
- let ready=false,elapsed=false,closed=false;
- function dismiss(){if(closed)return;closed=true;intro?.remove();root.inert=false;}
- function finish(){ready=true;if(elapsed)dismiss();}
- window.mooiIntro={finish,dismiss};
- intro?.querySelector('button')?.addEventListener('click',dismiss);
- setTimeout(()=>{elapsed=true;if(ready)dismiss();},2100);
- setTimeout(()=>{
-  dismiss();
-  const placeholder=root.querySelector('[data-boot-placeholder]');
-  if(!placeholder)return;
-  placeholder.innerHTML='<h1>MOOI</h1><p>MOOI could not finish loading. Check your connection and try again.</p><button type="button" id="retry-boot">Reload MOOI</button>';
-  placeholder.querySelector('button').addEventListener('click',()=>location.reload());
- },12000);
-})();
-</script><script type="module" src="app.js?v=9.47"></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#665141"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>MOOI — Jou klerekas. Jou styl. Jou Mooi.</title><link rel="stylesheet" href="styles.css?v=9.35"><link rel="stylesheet" href="polish.css?v=9.35"><link rel="stylesheet" href="theme.css?v=9.35"><link rel="stylesheet" href="refinement.css?v=9.49"></head><body><div id="root"><main class="auth-box" data-boot-placeholder><h1>MOOI</h1><p>Opening your wardrobe…</p><p id="boot-status" role="status"></p><button type="button" id="retry-boot" hidden>Try again</button></main></div>
+<dialog id="modal" class="dialog"></dialog><div id="toast" class="toast hidden" role="status"></div>
+<script src="/boot.js?v=9.49"></script></body></html>
