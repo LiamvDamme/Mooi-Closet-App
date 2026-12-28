@@ -10,5 +10,5 @@
  retry.addEventListener('click',()=>location.reload());
  window.mooiIntro={finish(){clearTimeout(timer);root.inert=false;},dismiss(){root.inert=false;}};
  timer=setTimeout(failed,15000);
- import('./app.js?v=9.49').then(()=>{clearTimeout(timer);root.inert=false;}).catch(failed);
+ import('./app.js?v=9.50').then(()=>{clearTimeout(timer);root.inert=false;}).catch(failed);
 })();

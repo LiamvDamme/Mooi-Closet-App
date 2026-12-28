@@ -1,4 +1,4 @@
-import {initChoices,refreshChoices} from './personal-ui.js?v=9.45';
+import {initChoices,refreshChoices} from './personal-ui.js?v=9.50';
 export function initPersonalWizard(){
  const form=document.querySelector('#personal-form');
  const sections=[...form.querySelectorAll('.personal-section')],source=sections[0],actions=form.querySelector(':scope > .actions');
