@@ -1,4 +1,4 @@
-import {initChoices,refreshChoices} from './personal-ui.js?v=9.41';
+import {initChoices,refreshChoices} from './personal-ui.js?v=9.45';
 export function initPersonalWizard(){
  const form=document.querySelector('#personal-form');
  const sections=[...form.querySelectorAll('.personal-section')],source=sections[0],actions=form.querySelector(':scope > .actions');
@@ -7,7 +7,7 @@ export function initPersonalWizard(){
  const brands=sections[1].querySelector('[data-choice-group]');
  const make=(title,nodes,description='')=>{const slide=document.createElement('section');slide.className='wizard-slide style-step';const heading=document.createElement('h3');heading.textContent=title;slide.append(heading);if(description){const p=document.createElement('p');p.className='style-step-note';p.textContent=description;slide.append(p);}for(const node of nodes)if(node)slide.append(node);return slide;};
  const slides=[make('Your photo',[photo,avatar,avatarButton],'Add a photo for optional outfit previews.'),make('Body shape',[shape,measure],'Choose the shape that feels closest to you.')];
- const titles={lifestyle:'Typical week',styles:'Styles you like',favouriteColours:'Colours you like',avoid:'What you avoid',goals:'What helps you',brands:'Local brands you like'};
+ const titles={lifestyle:'Typical week',styles:'Styles you like',favouriteColours:'Colours you like',avoid:'What you avoid',goals:'What would you like help with?',brands:'Local brands you like'};
  for(const q of [...preferences,brands].filter(Boolean))slides.push(make(titles[q.dataset.choiceGroup]||'Your preferences',[q]));
  for(const slide of slides){slide.querySelectorAll('legend').forEach(l=>l.remove());form.insertBefore(slide,actions);}
  sections.forEach(s=>s.remove());
