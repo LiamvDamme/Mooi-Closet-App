@@ -428,3 +428,26 @@ dialog#modal>.popup-close:focus-visible{outline:2px solid #665141;outline-offset
 .tour-spacer{flex:1}
 .tour-skip{display:block;margin:16px auto 0;color:#806b59;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){.tour-content{padding:17px}.tour-content h3{font-size:24px}.tour-actions .btn{padding:10px 15px}}
+
+/* Focused welcome and tour dialogs */
+dialog#modal:has(.account-ready-card)>.dialog-head,
+dialog#modal:has(.tour-card)>.dialog-head{display:none!important}
+dialog#modal:has(.account-ready-card),dialog#modal:has(.tour-card){width:min(500px,calc(100vw - 28px));border-radius:24px;background:#fbf7f1}
+dialog#modal:has(.account-ready-card)>.dialog-body,
+dialog#modal:has(.tour-card)>.dialog-body{padding:30px!important}
+dialog#modal:has(.account-ready-card)>.popup-close,
+dialog#modal:has(.tour-card)>.popup-close{top:12px!important;right:12px!important}
+.account-ready-card{text-align:center;padding:12px 0 0}
+.ready-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border-radius:50%;background:#e8d9c8;color:#665141;font-size:23px}
+.ready-kicker{font:10px/1.4 Arial,sans-serif;letter-spacing:2px;color:#866b54;margin:0 0 7px}
+.account-ready-card h3{font:36px/1.15 Georgia,serif;color:#392b21;margin:0 0 12px}
+.account-ready-card>p:not(.ready-kicker){font:15px/1.55 Arial,sans-serif;color:#665343;margin:0 auto 16px;max-width:340px}
+.ready-email{font:12px/1.5 Arial,sans-serif;color:#796452;background:#f0e6da;border-radius:12px;padding:10px 14px}
+.ready-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+dialog#modal:has(.tour-card) .tour-card{padding-top:10px}
+dialog#modal:has(.tour-card) .tour-content{background:transparent;border:0;padding:0}
+dialog#modal:has(.tour-card) .tour-icon{width:52px;height:52px;margin:0 0 18px;background:#ecdfd0}
+dialog#modal:has(.tour-card) .tour-content h3{font-size:30px}
+dialog#modal:has(.tour-card) .tour-progress{padding-right:35px}
+dialog#modal:has(.tour-card) .tour-actions{border-top:1px solid #e1d3c4;padding-top:18px;margin-top:22px}
+@media(max-width:480px){dialog#modal:has(.account-ready-card)>.dialog-body,dialog#modal:has(.tour-card)>.dialog-body{padding:24px 20px!important}}
