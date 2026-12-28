@@ -400,3 +400,14 @@ dialog#modal>.popup-close:focus-visible{outline:2px solid #665141;outline-offset
 .welcome-reading-signature{font:italic 16px Georgia,serif;color:#896c54;margin:20px 0}
 .founder-read{text-align:left;padding:0;color:inherit}
 .founder-read span{font-size:12px;color:#80634a;text-decoration:underline;text-underline-offset:3px}
+
+.welcome-strip{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 20px;border-radius:16px;background:#f5eee6;border:1px solid #e0d1c2;box-shadow:none;max-width:none}
+.welcome-strip .welcome-strip-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;padding:0;color:#49382b}
+.welcome-strip .founder-avatar{width:40px;height:40px;flex:0 0 40px;font:15px Georgia,serif}
+.welcome-strip-copy{display:grid;gap:2px;min-width:0;flex:1}
+.welcome-strip-label{font:10px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#806b59}
+.welcome-strip-title{font:21px/1.2 Georgia,serif;overflow-wrap:anywhere}
+.welcome-strip-arrow{font:26px/1 Georgia,serif;color:#8a705a;padding:0 4px}
+.welcome-strip .founder-dismiss{width:28px;height:28px;flex:0 0 28px;border:0;background:transparent;font:20px/1 Arial,sans-serif;color:#806b59}
+.welcome-strip-edit{font-size:12px;color:#705541;padding:6px 8px;border:1px solid #d9c6b4;border-radius:20px}
+@media(max-width:520px){.welcome-strip{padding:9px 10px;gap:4px}.welcome-strip-title{font-size:17px}.welcome-strip .founder-avatar{width:34px;height:34px;flex-basis:34px}.welcome-strip .welcome-strip-main{gap:8px}}
