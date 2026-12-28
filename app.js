@@ -195,6 +195,7 @@ document.addEventListener('visibilitychange',refreshFounderWelcome);
 window.addEventListener('focus',refreshFounderWelcome);
 function founderWelcome(){const w=currentFounderWelcome(),key=founderWelcomeKey();let seen=welcomeDismissed.has(key);try{seen ||= localStorage.getItem('mooi-founder-welcome:'+key)==='seen';}catch{}if(seen&&!user?.owner)return '';return `<aside class="founder-welcome welcome-strip" aria-label="Message from Melissa"><button type="button" class="welcome-strip-main" data-action="read-founder-welcome"><span class="founder-avatar">MC</span><span class="welcome-strip-copy"><span class="welcome-strip-label">Message from Melissa</span><span class="welcome-strip-title">${esc(w.title)}</span></span><span class="welcome-strip-arrow" aria-hidden="true">›</span></button>${user?.owner?'<button type="button" class="welcome-strip-edit" data-action="edit-founder-welcome">Edit</button>':''}<button type="button" class="founder-dismiss" data-action="welcome-dismiss" aria-label="Dismiss welcome message">×</button></aside>`;}
 // Initialise all overview and calendar state before restoring a remembered account.
+render();
 let startupMessage='';
 const startupLoad=(async()=>{try{const startup=await Promise.all([api('health'),api('auth/me')]);health=startup[0];const me=startup[1];if(me.user){await sync();user=me.user;}error='';}catch(e){error=e.message;}})();
 const startupComplete=await Promise.race([startupLoad.then(()=>true),new Promise(resolve=>setTimeout(()=>resolve(false),8000))]);
